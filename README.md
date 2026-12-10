@@ -1,55 +1,32 @@
 <p align="center"><img src="src-tauri/icons/icon.svg" width="112" alt="Studigo icon"></p>
 
-<h1 align="center">Studigo</h1>
+# Studigo
 
-<p align="center"><b>A local-first AI study companion for your own course materials.</b><br>Import your PDFs, slides, images, videos and links; the tutor explains every section, formula and diagram step by step, gives exercises, and checks that you have really understood before moving on. No account, no subscription, your documents stay on your machine.</p>
+Studigo is a local-first desktop study prototype. Start with a course PDF, work through it page by page, and see what you have already covered.
 
-<p align="center"><b>Early prototype.</b> The shell, design system, AI providers, voice and local database come from Sprigo; the study domain is being built here.</p>
+## Try the prototype
 
-## The idea
+- **Study a PDF:** import a document locally, extract text and open a page in the study room. Scanned pages can use local OCR.
+- **Keep your place:** organize source material by subject and track coverage page by page.
+- **Ask about a page:** configure an AI provider to request an explanation or ask a follow-up question. Image interpretation requires a compatible vision provider.
 
-NotebookLM-style tools answer questions. Studigo is built for **coverage**:
+PDF is the primary workflow. Other sources, such as Word files, videos and links, can be listed in the library but do not yet have the same study pipeline. PDF parsing is local. With a cloud provider selected, AI requests may send extracted content to that provider.
 
-- **Bring your own material.** A PDF, a Word file, phone photos of the board, a YouTube video, a web page.
-- **Nothing is skipped.** Every page, section, formula and diagram becomes a point on a coverage map. The app shows what is left and refuses to call a section finished until you prove it.
-- **Step by step.** Calculations are checked with a computer-algebra system, diagrams are read with a vision model, and the tutor writes the reasoning on the board.
-- **Mastery gates.** You explain in your own words, redo the step, and solve an exercise before moving on. That prepares you for a written exam, not only for a multiple-choice quiz.
-- **The study room.** Four panes, same design language as Sprigo: the tutor, you (camera or avatar), the course document, and the whiteboard. Voice, captions and annotations come next.
+## Run from source
 
-## Current state
+Install Node.js and pnpm. For the desktop app, also install Rust and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/).
 
-This repository is the first scaffold:
-
-- The full Studigo shell and design system (navigation, profiles, settings, garden, league, phone companion, themes, six UI languages).
-- A study home with a source library (local metadata for PDF, Word, images, videos, YouTube and web links).
-- A four-pane **Study room**: tutor, learner, course document and whiteboard, responsive on phones.
-- Placeholder **Exercises** and **Sheets** screens, ready for the study exercises and formula cards.
-- The language-course picker and language lessons have been removed from the visible navigation. Some inherited language modules are still in the tree and will be deleted as the study domain replaces them.
-
-Next: source ingestion (PDF text/OCR, Word, web, video transcripts), a concept/coverage model, vision for diagrams, a CAS for maths, and the tutor prompts.
-
-## Run it
-
-Prerequisites: Node.js with pnpm, Rust, and the [Tauri prerequisites](https://tauri.app/start/prerequisites/) for the desktop app.
-
-```bash
+```sh
 pnpm install
-pnpm dev            # browser preview at http://localhost:1420
-pnpm tauri dev      # desktop app
-pnpm test
-pnpm build
+pnpm dev
 ```
 
-The bundled Whisper model is fetched with `pnpm fetch-model` (also run by `tauri build`).
+Open the URL printed by Vite for the browser preview. For desktop development, use `pnpm tauri dev`. `pnpm test` and `pnpm build` are the project's test and web build scripts. The bundled Whisper model can be fetched with `pnpm fetch-model`.
 
-## AI
+## Status and demo
 
-The inherited provider layer supports Ollama, LM Studio, DeepSeek, OpenAI, Anthropic, Gemini and OpenRouter. The study app will also need a **vision provider** for diagrams and a **CAS** (for example SymPy) for step-checked calculations; both are on the roadmap.
+This is an early prototype. Support for other source formats and step-by-step mathematical verification are areas for future development. No demo video or installer is linked from this README yet.
 
-## Credits
+## Credits and license
 
-Studigo reuses the Sprigo shell and infrastructure (MIT). The original Sprigo author is credited in [LICENSE](LICENSE); the Studigo modifications are by Toukea Pessong Nestor Corneille.
-
-## License
-
-[MIT](LICENSE)
+Studigo reuses the shell and infrastructure of [Sprigo](https://github.com/ozerozdas/sprigo). The original author is credited in [LICENSE](LICENSE); the Studigo modifications are by Toukea Pessong Nestor Corneille. MIT licensed.
