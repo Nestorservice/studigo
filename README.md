@@ -2,13 +2,13 @@
 
 <h1 align="center">Studigo</h1>
 
-<p align="center"><b>A local-first AI study companion for your own course materials.</b><br>Import your PDFs, slides, images, videos and links; the tutor explains every section, formula and diagram step by step, gives exercises, and checks that you have really understood before moving on. No account, no subscription, your documents stay on your machine.</p>
+<p align="center"><b>A local-first AI study companion for your own course materials.</b><br>Studigo is an early desktop prototype for studying your own course materials. Explore the study workspace today; document ingestion and source-grounded tutoring are not implemented yet.</p>
 
 <p align="center"><b>Early prototype.</b> The shell, design system, AI providers, voice and local database come from Sprigo; the study domain is being built here.</p>
 
-## The idea
+## Project goals
 
-NotebookLM-style tools answer questions. Studigo is built for **coverage**:
+NotebookLM-style tools answer questions. Studigo is being designed around **coverage**. The workflows below describe the roadmap, not features you can use today:
 
 - **Bring your own material.** A PDF, a Word file, phone photos of the board, a YouTube video, a web page.
 - **Nothing is skipped.** Every page, section, formula and diagram becomes a point on a coverage map. The app shows what is left and refuses to call a section finished until you prove it.
@@ -28,7 +28,7 @@ This repository is the first scaffold:
 
 Next: source ingestion (PDF text/OCR, Word, web, video transcripts), a concept/coverage model, vision for diagrams, a CAS for maths, and the tutor prompts.
 
-## Run it
+## Try the development preview
 
 Prerequisites: Node.js with pnpm, Rust, and the [Tauri prerequisites](https://tauri.app/start/prerequisites/) for the desktop app.
 
@@ -44,7 +44,11 @@ The bundled Whisper model is fetched with `pnpm fetch-model` (also run by `tauri
 
 ## AI
 
-The inherited provider layer supports Ollama, LM Studio, DeepSeek, OpenAI, Anthropic, Gemini and OpenRouter. The study app will also need a **vision provider** for diagrams and a **CAS** (for example SymPy) for step-checked calculations; both are on the roadmap.
+For a local model, use a supported local provider. Optional cloud providers may process data outside your device. The inherited provider layer supports Ollama, LM Studio, DeepSeek, OpenAI, Anthropic, Gemini and OpenRouter. The study app will also need a **vision provider** for diagrams and a **CAS** (for example SymPy) for step-checked calculations; both are on the roadmap.
+
+## Demo
+
+No demo video is linked here yet. The development preview is the way to explore the current interface.
 
 ## Credits
 
